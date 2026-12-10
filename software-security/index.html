@@ -20,7 +20,10 @@
     .lessons td, .lessons th { vertical-align: middle; }
     .lessons .num { width: 3rem; text-align: center; font-weight: 600; color: var(--accent); }
     .lessons .date { white-space: nowrap; width: 9rem; }
-    .lessons .materials { white-space: nowrap; width: 11rem; }
+    .lessons .slides { white-space: nowrap; width: 8rem; }
+    .lessons .readings { width: 30%; font-size: .9rem; }
+    .lessons .readings ul { list-style: none; padding: 0; margin: 0; }
+    .lessons .readings ul:empty::before { content: "\2013"; color: #bbb; }
     .badge-lab { background: #fbeee6; color: var(--accent); font-weight: 600; }
     .soon { color: #999; font-size: .9rem; }
   </style>
@@ -55,8 +58,18 @@
 
   <section id="overview" class="container my-5">
     <h2>Overview</h2>
-    <p>The course studies security at the level of the code: how vulnerabilities arise in software, how attackers exploit them, which mechanisms mitigate them, and how program analysis techniques can find them automatically. Lectures are paired with hands-on lab sessions in which students build and defend against real exploits.</p>
-    <p>Lectures and slides are in English.</p>
+    <p>Almost every major security incident comes down to a piece of code that does something its authors never intended. A single missing bounds check in OpenSSL &ndash; Heartbleed &ndash; exposed private keys and passwords on a large part of the Internet for two years, and no firewall, anti-virus or intrusion detection system could stop it. Software security starts from a simple idea: to defend a system you have to understand its code as well as the attacker does.</p>
+    <p>This course takes you inside that code. We start from how a program lives in memory and see, step by step, how attackers turn ordinary bugs &ndash; buffer overflows, heap corruption, use-after-free &ndash; into full control of a process, and how modern exploits such as return-oriented programming get around the defences deployed in today's operating systems and compilers. For each attack we study the countermeasures (stack canaries, DEP/NX, ASLR, control-flow integrity) and look closely at where and why they fall short.</p>
+    <p>We then switch sides and look at how vulnerabilities are found before attackers find them: symbolic execution and fuzzing, the techniques behind today's automated bug-hunting tools. The course ends on two frontiers of current research, the security of agentic AI systems and micro-architectural side channels such as Meltdown and Spectre, where the hardware itself leaks secrets.</p>
+    <p>The course is hands-on. Lectures alternate with lab sessions in which you write working exploits against vulnerable programs, break and bypass real defences, and use the same analysis tools adopted by security researchers and industry.</p>
+    <h5 class="mt-4">By the end of the course you will be able to</h5>
+    <ul class="list-unstyled">
+      <li><i class="bi bi-check2-circle accent me-2"></i>reason precisely about how a program uses memory, and why that matters for security;</li>
+      <li><i class="bi bi-check2-circle accent me-2"></i>analyse and exploit memory-corruption vulnerabilities, from stack smashing to ROP chains;</li>
+      <li><i class="bi bi-check2-circle accent me-2"></i>evaluate exploit mitigations and understand how attackers bypass them;</li>
+      <li><i class="bi bi-check2-circle accent me-2"></i>use symbolic execution and fuzzing to discover vulnerabilities automatically;</li>
+      <li><i class="bi bi-check2-circle accent me-2"></i>follow current research on AI agent security and hardware side channels.</li>
+    </ul>
   </section>
 
   <section id="programme" class="container my-5">
@@ -97,27 +110,40 @@
 
   <section id="lessons" class="container my-5">
     <h2>Lessons &amp; slides</h2>
-    <p>Slides are published here after each lesson, as PDF and PowerPoint.</p>
+    <p>Slides (PDF) are published here after each lesson, together with papers and further readings.</p>
     <div class="table-responsive">
       <table class="table lessons">
-        <thead><tr><th class="num">#</th><th class="date">Date</th><th>Topic</th><th class="materials">Materials</th></tr></thead>
+        <thead><tr><th class="num">#</th><th class="date">Date</th><th>Topic</th><th class="slides">Slides</th><th>Readings &amp; links</th></tr></thead>
         <tbody>
           <tr><td class="num">1</td><td class="date">Tue 12 Jan 2027</td><td>Introduction to Software Security &ndash; memory layout refresher</td>
-              <td class="materials"><a class="btn btn-sm btn-accent" href="slides/L01-introduction.pdf"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</a>
-                                    <a class="btn btn-sm btn-accent" href="slides/L01-introduction.pptx"><i class="bi bi-file-earmark-slides me-1"></i>PPTX</a></td></tr>
-          <tr><td class="num">2</td><td class="date">Thu 14 Jan 2027</td><td>Low-level attack: Buffer Overflow (stack-based)</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">3</td><td class="date">Tue 19 Jan 2027</td><td>Buffer Overflow <span class="badge badge-lab">LAB</span></td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">4</td><td class="date">Thu 21 Jan 2027</td><td>Heap Overflow</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">5</td><td class="date">Tue 26 Jan 2027</td><td>Use After Free (UAF) &amp; defence mechanisms</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">6</td><td class="date">Thu 28 Jan 2027</td><td>Defence mechanisms <span class="badge badge-lab">LAB</span></td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">7</td><td class="date">Tue 2 Feb 2027</td><td>ROP attack</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">8</td><td class="date">Thu 4 Feb 2027</td><td>ROP attack <span class="badge badge-lab">LAB</span></td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">9</td><td class="date">Tue 9 Feb 2027</td><td>Low-level defence: Control Flow Integrity (CFI)</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">10</td><td class="date">Thu 11 Feb 2027</td><td>Program analysis &amp; testing for security: symbolic execution</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">11</td><td class="date">Tue 16 Feb 2027</td><td>Fuzzing techniques &amp; symbolic execution</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">12</td><td class="date">Thu 18 Feb 2027</td><td>Fuzzing techniques</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">13</td><td class="date">Tue 23 Feb 2027</td><td>AI agentic security</td><td class="materials soon">coming soon</td></tr>
-          <tr><td class="num">14</td><td class="date">Thu 25 Feb 2027</td><td>Side-channel attacks: Meltdown &amp; Spectre</td><td class="materials soon">coming soon</td></tr>
+              <td class="slides"><a class="btn btn-sm btn-accent" href="slides/L01-introduction.pdf"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</a></td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">2</td><td class="date">Thu 14 Jan 2027</td><td>Low-level attack: Buffer Overflow (stack-based)</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">3</td><td class="date">Tue 19 Jan 2027</td><td>Buffer Overflow <span class="badge badge-lab">LAB</span></td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">4</td><td class="date">Thu 21 Jan 2027</td><td>Heap Overflow</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">5</td><td class="date">Tue 26 Jan 2027</td><td>Use After Free (UAF) &amp; defence mechanisms</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">6</td><td class="date">Thu 28 Jan 2027</td><td>Defence mechanisms <span class="badge badge-lab">LAB</span></td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">7</td><td class="date">Tue 2 Feb 2027</td><td>ROP attack</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">8</td><td class="date">Thu 4 Feb 2027</td><td>ROP attack <span class="badge badge-lab">LAB</span></td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">9</td><td class="date">Tue 9 Feb 2027</td><td>Low-level defence: Control Flow Integrity (CFI)</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">10</td><td class="date">Thu 11 Feb 2027</td><td>Program analysis &amp; testing for security: symbolic execution</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">11</td><td class="date">Tue 16 Feb 2027</td><td>Fuzzing techniques &amp; symbolic execution</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">12</td><td class="date">Thu 18 Feb 2027</td><td>Fuzzing techniques</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">13</td><td class="date">Tue 23 Feb 2027</td><td>AI agentic security</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
+          <tr><td class="num">14</td><td class="date">Thu 25 Feb 2027</td><td>Side-channel attacks: Meltdown &amp; Spectre</td><td class="slides soon">coming soon</td>
+              <td class="readings"><ul><!-- <li><a href="URL">Paper title</a></li> --></ul></td></tr>
         </tbody>
       </table>
     </div>
